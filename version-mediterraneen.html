@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Glacita – Glacier ambulant artisanal à Lambesc</title>
+  <meta name="description" content="Retrouvez les aventures du vélo triporteur La Glacita dans les rues de Lambesc. Glaces artisanales ANTOLIN — crèmes et sorbets à la provençale.">
+  <meta property="og:title" content="La Glacita – Glacier ambulant artisanal à Lambesc">
+  <meta property="og:image" content="Sources/image_velo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #1565C0;
+      --blue-lt: #E3EEFF;
+      --blue-md: #2979D0;
+      --sand:    #F5E8CE;
+      --sand-lt: #FDF8EF;
+      --sun:     #F6C842;
+      --olive:   #6B8C5A;
+      --terra:   #C1704A;
+      --dark:    #1A2840;
+      --gray:    #6B7589;
+      --white:   #FFFFFF;
+      --r: 14px;
+      --shadow: 0 6px 28px rgba(21,101,192,.13);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--sand-lt); color: var(--dark); overflow-x: hidden; }
+
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900; line-height: 1.05; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; }
+    h3 { font-size: 1.2rem; font-weight: 700; }
+    p  { line-height: 1.8; font-weight: 300; font-size: 1.02rem; }
+    strong { font-weight: 700; }
+
+    .label {
+      display: inline-block; font-family: 'Lato', sans-serif;
+      font-size: .72rem; font-weight: 900; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: .8rem;
+    }
+    .label::before { content: '— '; }
+    .label::after  { content: ' —'; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .55rem;
+      padding: .85rem 2rem; border-radius: 4px;
+      font-family: 'Lato', sans-serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,.18); }
+    .btn-blue     { background: var(--blue);  color: #fff; }
+    .btn-sun      { background: var(--sun);   color: var(--dark); }
+    .btn-outline  { background: transparent;  border: 2px solid var(--blue); color: var(--blue); }
+    .btn-outline-white { background: transparent; border: 2px solid #fff; color: #fff; }
+    .btn-white    { background: #fff; color: var(--blue); }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--sand-lt);
+      border-bottom: 1px solid rgba(21,101,192,.12);
+      box-shadow: 0 2px 16px rgba(21,101,192,.07);
+    }
+    .nav-wrap {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; padding: 0 1.5rem;
+    }
+    .logo-link { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+    .logo-link img { height: 48px; object-fit: contain; border-radius: 6px; }
+    .logo-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--blue); font-style: italic; }
+    .main-nav { display: flex; align-items: center; }
+    .main-nav a { margin-left: 1.8rem; text-decoration: none; font-size: .9rem; font-weight: 700; letter-spacing: .03em; color: var(--dark); transition: color .2s; }
+    .main-nav a:hover { color: var(--blue); }
+    .main-nav .cta-nav { background: var(--blue); color: #fff !important; padding: .45rem 1.2rem; border-radius: 4px; margin-left: 2rem; letter-spacing: .02em; }
+    .main-nav .cta-nav:hover { background: var(--blue-md); }
+
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .burger span { display: block; width: 24px; height: 2.5px; background: var(--dark); border-radius: 2px; }
+    @media (max-width: 780px) {
+      .burger { display: flex; }
+      .main-nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--sand-lt); flex-direction: column; align-items: flex-start; padding: 1.2rem 1.5rem 1.8rem; border-top: 1px solid rgba(21,101,192,.1); box-shadow: 0 10px 25px rgba(0,0,0,.08); }
+      .main-nav.open { display: flex; }
+      .main-nav a { margin: .55rem 0; margin-left: 0; font-size: 1.05rem; }
+      .main-nav .cta-nav { margin-left: 0; margin-top: .6rem; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--blue);
+      background: linear-gradient(160deg, #0D3B8E 0%, #1565C0 55%, #1E88E5 100%);
+      color: #fff; padding: 6rem 1.5rem 8rem; position: relative; overflow: hidden;
+    }
+    /* subtle wave pattern overlay */
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 80% 20%, rgba(255,255,255,.06) 0%, transparent 50%),
+                        radial-gradient(circle at 15% 80%, rgba(246,200,66,.1) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 4rem; flex-wrap: wrap; position: relative; }
+    .hero-copy { flex: 1 1 300px; }
+    .hero-location { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); border-radius: 4px; padding: .35rem 1rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.4rem; color: rgba(255,255,255,.9); }
+    .hero h1 { margin-bottom: .5rem; }
+    .hero h1 em { font-style: italic; color: var(--sun); }
+    .hero-tagline { font-size: 1.1rem; color: rgba(255,255,255,.85); margin-bottom: 2rem; font-weight: 300; max-width: 460px; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-img { flex: 1 1 280px; max-width: 460px; position: relative; }
+    .hero-img img { width: 100%; border-radius: var(--r); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    /* decorative ring */
+    .hero-img::before { content: ''; position: absolute; inset: -10px; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; pointer-events: none; }
+
+    /* ── CURVED SEPARATOR ── */
+    .curve {
+      overflow: hidden; line-height: 0; margin-top: -1px;
+    }
+    .curve svg { display: block; width: 100%; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5.5rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .sec-head { margin-bottom: 3.5rem; }
+    .sec-head.center { text-align: center; }
+    .sec-head p { color: var(--gray); margin-top: .5rem; max-width: 560px; }
+    .sec-head.center p { margin: .5rem auto 0; }
+
+    /* ── HORAIRES ── */
+    #horaires { background: #fff; }
+    .sched-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+    .sched-card {
+      border-radius: var(--r); padding: 2rem 1.5rem;
+      border: 1px solid rgba(21,101,192,.12);
+      background: var(--sand-lt);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative;
+    }
+    .sched-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--blue); }
+    .sched-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--blue); border-radius: var(--r) 0 0 var(--r); }
+    .sched-card.c1::before { background: var(--sun); }
+    .sched-card.c2::before { background: var(--olive); }
+    .sched-card.c3::before { background: var(--terra); }
+    .sched-emoji  { font-size: 2rem; margin-bottom: .8rem; }
+    .sched-day    { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; margin-bottom: .3rem; color: var(--dark); }
+    .sched-loc    { color: var(--gray); font-size: .92rem; margin-bottom: .4rem; line-height: 1.5; font-weight: 400; }
+    .sched-hrs    { font-weight: 700; font-size: .95rem; color: var(--blue); }
+    .sched-note   { text-align: center; margin-top: 1.8rem; color: var(--gray); font-size: .87rem; font-style: italic; }
+
+    /* ── CARTE ── */
+    #carte { background: var(--sand); }
+    .carte-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    @media (max-width: 720px) { .carte-wrap { grid-template-columns: 1fr; } }
+    .carte-img { border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(21,101,192,.1); }
+    .carte-img img { width: 100%; display: block; }
+    .carte-copy p { color: #5A5A5A; margin-bottom: 1.2rem; }
+    .carte-copy .note { font-size: .87rem; color: var(--gray); font-style: italic; }
+
+    /* ── TARIFS ── */
+    #tarifs { background: var(--blue); color: #fff; }
+    .tarifs-wrap { display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap; }
+    .prix-list { flex: 1 1 280px; }
+    .prix-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 1.4rem; margin-bottom: .8rem;
+      background: rgba(255,255,255,.1); border-radius: var(--r);
+      border: 1px solid rgba(255,255,255,.15);
+      transition: background .2s;
+    }
+    .prix-item:hover { background: rgba(255,255,255,.17); }
+    .prix-item.hl { background: var(--sun); color: var(--dark); border-color: transparent; }
+    .prix-item.hl .prix-val { color: var(--dark); }
+    .prix-label { font-weight: 700; font-size: 1rem; }
+    .prix-val   { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--sun); }
+    .prix-note  { font-size: .75rem; opacity: .7; margin-top: .15rem; }
+    .pay-box { flex: 1 1 220px; }
+    .pay-box h3 { color: #fff; margin-bottom: 1.2rem; font-family: 'Playfair Display', serif; }
+    .pay-badge { display: flex; align-items: center; gap: .7rem; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); border-radius: var(--r); padding: .8rem 1.2rem; margin-bottom: .7rem; font-weight: 700; font-size: .95rem; }
+
+    /* ── CONCEPT ── */
+    #concept { background: #fff; }
+    .concept-wrap { display: flex; align-items: center; gap: 4rem; flex-wrap: wrap; }
+    .concept-img { flex: 1 1 280px; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+    .concept-img img { width: 100%; display: block; }
+    .concept-copy { flex: 1 1 280px; }
+    .concept-copy p { color: var(--gray); margin-bottom: 1.1rem; }
+    .tags { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .tag {
+      background: var(--sand-lt); border-radius: 4px;
+      padding: .4rem 1rem; font-size: .85rem; font-weight: 700;
+      color: var(--dark); border: 1px solid rgba(21,101,192,.15);
+    }
+
+    /* ── ACTUALITÉS – MAGAZINE ── */
+    #actualites { background: var(--sand-lt); }
+    .news-featured {
+      border-radius: var(--r); overflow: hidden; position: relative;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow); transition: transform .25s;
+    }
+    .news-featured:hover { transform: scale(1.01); }
+    .news-featured-img { width: 100%; height: 300px; object-fit: cover; display: block; }
+    .news-featured-no-img { height: 180px; background: linear-gradient(135deg, var(--blue), #2979D0); }
+    .news-featured-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(13,40,100,.9));
+      padding: 2rem;
+    }
+    .news-featured-date  { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); margin-bottom: .5rem; }
+    .news-featured-title { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem,3vw,1.75rem); font-weight: 700; color: white; margin-bottom: .5rem; line-height: 1.2; }
+    .news-featured-text  { color: rgba(255,255,255,.82); font-size: .9rem; line-height: 1.65; }
+    .news-featured-link  { display: inline-block; margin-top: .8rem; color: var(--sun); font-weight: 700; font-size: .88rem; text-decoration: none; }
+    .news-featured-link:hover { text-decoration: underline; }
+    .news-small-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.2rem; }
+    .news-small {
+      background: white; border-radius: var(--r); padding: 1.4rem;
+      box-shadow: 0 3px 14px rgba(21,101,192,.08);
+      border: 1px solid rgba(21,101,192,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .news-small:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .news-small-date  { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .5rem; }
+    .news-small-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: .6rem; color: var(--dark); }
+    .news-small-text  { color: var(--gray); font-size: .88rem; line-height: 1.65; font-weight: 300; }
+    .news-small-link  { display: inline-flex; align-items: center; gap: .3rem; margin-top: .8rem; color: var(--blue); font-weight: 700; font-size: .85rem; text-decoration: none; }
+    .news-small-link:hover { text-decoration: underline; }
+    .news-more  { text-align: center; margin-top: 2rem; }
+    .news-extra { display: none; }
+    .news-extra.show { display: block; margin-top: 1.5rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--sand); }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    @media (max-width: 700px) { .contact-wrap { grid-template-columns: 1fr; } }
+    .contact-info h2 { margin-bottom: .5rem; }
+    .contact-info p  { color: var(--gray); margin-bottom: 2rem; }
+    .contact-btns    { display: flex; flex-direction: column; gap: .9rem; align-items: flex-start; }
+    .contact-btn     { display: flex; align-items: center; gap: 1rem; background: #fff; border-radius: var(--r); padding: 1rem 1.5rem; text-decoration: none; color: var(--dark); font-weight: 700; box-shadow: 0 3px 14px rgba(21,101,192,.1); transition: transform .2s, box-shadow .2s; width: 100%; max-width: 320px; }
+    .contact-btn:hover { transform: translateX(4px); box-shadow: 0 6px 20px rgba(21,101,192,.15); }
+    .contact-btn-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .contact-btn-icon.blue   { background: var(--blue-lt); }
+    .contact-btn-icon.sun    { background: #FFF5CC; }
+    .contact-btn-icon.fb     { background: #E7EFFE; }
+    .contact-btn-text strong { display: block; font-size: .95rem; color: var(--dark); }
+    .contact-btn-text span   { display: block; font-size: .78rem; font-weight: 400; color: var(--gray); }
+    .event-box { background: var(--blue); border-radius: var(--r); padding: 2rem 1.8rem; color: #fff; }
+    .event-box h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #fff; margin-bottom: .9rem; }
+    .event-box p  { color: rgba(255,255,255,.85); font-size: .95rem; margin-bottom: 1.5rem; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); color: rgba(255,255,255,.5); text-align: center; padding: 2.2rem 1.5rem; font-size: .87rem; line-height: 2; }
+    footer a { color: var(--sun); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer strong { color: rgba(255,255,255,.8); }
+
+    @media (max-width: 600px) {
+      .hero-btns { flex-direction: column; align-items: flex-start; }
+      .hero-btns .btn { width: 100%; justify-content: center; }
+      .concept-wrap { flex-direction: column-reverse; }
+      .tarifs-wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="logo-link">
+        <img src="Sources/logo2.jpeg" alt="La Glacita logo">
+        <span class="logo-name">La Glacita</span>
+      </a>
+      <div class="burger" onclick="document.getElementById('mnav').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+      <nav class="main-nav" id="mnav">
+        <a href="#horaires">Horaires</a>
+        <a href="#carte">La Carte</a>
+        <a href="#concept">Notre histoire</a>
+        <a href="#actualites">Actualités</a>
+        <a href="#contact" class="cta-nav">Nous contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-location">📍 Lambesc · Bouches-du-Rhône (13410)</div>
+        <h1>La<br><em>Glacita</em></h1>
+        <p class="hero-tagline">Retrouvez les aventures du vélo triporteur La Glacita dans les rues de Lambesc — glaces artisanales ANTOLIN, fraîcheur et bonne humeur garanties.</p>
+        <div class="hero-btns">
+          <a href="#horaires" class="btn btn-sun">📍 Nos horaires</a>
+          <a href="#contact"  class="btn btn-outline-white">Nous contacter</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="Sources/logo2.jpeg" alt="La Glacita" style="object-fit:contain; background:rgba(255,255,255,0.12); padding:1.8rem; border-radius:var(--r);">
+      </div>
+    </div>
+  </div>
+
+  <!-- curve blue → white -->
+  <div class="curve"><svg viewBox="0 0 1440 70" preserveAspectRatio="none" style="height:65px"><path d="M0,70 L0,35 Q360,0 720,35 Q1080,70 1440,30 L1440,70 Z" fill="#fff"/></svg></div>
+
+  <!-- ── HORAIRES ── -->
+  <section id="horaires" style="background:#fff;padding-top:3rem">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="label">Où nous trouver</span>
+        <h2>Horaires &amp; Emplacements</h2>
+        <p>Retrouvez-nous chaque semaine à Lambesc (13410)</p>
+      </div>
+      <div class="sched-grid" id="sched-grid"></div>
+      <p class="sched-note">⚠️ Horaires et lieux susceptibles d'évoluer. Suivez nos <a href="https://www.facebook.com/profile.php?id=61588989376956" target="_blank" style="color:var(--blue)">actualités</a> pour les infos du moment.</p>
+    </div>
+  </section>
+
+  <!-- curve white → sand -->
+  <div class="curve" style="background:#fff"><svg viewBox="0 0 1440 70" preserveAspectRatio="none" style="height:65px"><path d="M0,0 Q360,70 720,20 Q1080,-20 1440,40 L1440,70 L0,70 Z" fill="#F5E8CE"/></svg></div>
+
+  <!-- ── CARTE DU MOMENT ── -->
+  <section id="carte" style="background:var(--sand);padding-top:3rem">
+    <div class="container">
+      <div class="carte-wrap">
+        <div class="carte-img">
+          <img src="Sources/images_parfum.jpg" alt="Carte des parfums La Glacita">
+        </div>
+        <div class="carte-copy">
+          <span class="label">Les saveurs</span>
+          <h2 style="margin-bottom:1.2rem">La Carte du Moment</h2>
+          <p>Une sélection soignée de crèmes glacées et sorbets, fabriqués à la main par le maître artisan glacier <strong>ANTOLIN</strong>.</p>
+          <p>Des parfums qui évoluent au fil des saisons, pour surprendre et enchanter les papilles à chaque visite. Cornets classiques, <strong>cornets sans gluten</strong> et pots disponibles.</p>
+          <p class="note">🌀 La carte est mise à jour régulièrement. Consultez nos actualités pour découvrir les nouvelles saveurs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- curve sand → blue -->
+  <div class="curve" style="background:var(--sand)"><svg viewBox="0 0 1440 70" preserveAspectRatio="none" style="height:65px"><path d="M0,70 L0,40 Q360,0 720,50 Q1080,80 1440,20 L1440,70 Z" fill="#1565C0"/></svg></div>
+
+  <!-- ── TARIFS ── -->
+  <section id="tarifs" style="padding-top:3.5rem">
+    <div class="container">
+      <div class="sec-head">
+        <span class="label" style="color:var(--sun)">Nos prix</span>
+        <h2 style="color:#fff">Tarifs</h2>
+        <p style="color:rgba(255,255,255,.7)">Simple, transparent et délicieux</p>
+      </div>
+      <div class="tarifs-wrap">
+        <div class="prix-list" id="prix-list"></div>
+        <div class="pay-box">
+          <h3>Moyens de paiement</h3>
+          <div id="pay-badges"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- curve blue → white -->
+  <div class="curve" style="background:var(--blue)"><svg viewBox="0 0 1440 70" preserveAspectRatio="none" style="height:65px"><path d="M0,0 Q360,70 720,20 Q1080,-20 1440,50 L1440,70 L0,70 Z" fill="#fff"/></svg></div>
+
+  <!-- ── CONCEPT ── -->
+  <section id="concept" style="background:#fff;padding-top:3rem">
+    <div class="container">
+      <div class="concept-wrap">
+        <div class="concept-img">
+          <img src="Sources/image_glaces.jpg" alt="Glaces artisanales La Glacita">
+        </div>
+        <div class="concept-copy">
+          <span class="label">Notre histoire</span>
+          <h2 style="margin-bottom:1.2rem">Le Concept</h2>
+          <p>La Glacita, c'est une idée aussi simple que délicieuse : un vélo triporteur, des glaces artisanales, et la passion d'Alice pour sillonner les rues de Lambesc et partager fraîcheur et bonne humeur.</p>
+          <p>Chaque parfum est soigneusement sélectionné auprès du maître artisan glacier <strong>ANTOLIN</strong>, garant d'une qualité artisanale authentique et d'une palette de saveurs qui évolue avec les saisons.</p>
+          <p>Alice propose également ses services pour vos <strong>événements privés et professionnels</strong> — anniversaires, mariages, fêtes de quartier — et peut se déplacer dans d'autres villes sur demande.</p>
+          <div class="tags">
+            <span class="tag">🍦 Artisanal ANTOLIN</span>
+            <span class="tag">🌾 Option sans gluten</span>
+            <span class="tag">🚲 Vélo triporteur</span>
+            <span class="tag">📍 Lambesc &amp; alentours</span>
+            <span class="tag">🎉 Événements sur devis</span>
+            <span class="tag">💳 CB acceptée</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- curve white → sand-lt -->
+  <div class="curve" style="background:#fff"><svg viewBox="0 0 1440 70" preserveAspectRatio="none" style="height:65px"><path d="M0,0 Q360,60 720,10 Q1080,-20 1440,40 L1440,70 L0,70 Z" fill="var(--sand-lt)"/></svg></div>
+
+  <!-- ── ACTUALITÉS ── -->
+  <section id="actualites" style="background:var(--sand-lt);padding-top:3rem">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="label">Nouveautés</span>
+        <h2>Actualités</h2>
+        <p>Les dernières nouvelles du vélo triporteur</p>
+      </div>
+      <div class="news-grid" id="news-main"></div>
+      <div class="news-more" id="news-more"></div>
+      <div class="news-extra" id="news-extra">
+        <div class="news-grid" id="news-rest"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- curve sand-lt → sand -->
+  <div class="curve" style="background:var(--sand-lt)"><svg viewBox="0 0 1440 70" preserveAspectRatio="none" style="height:65px"><path d="M0,70 L0,30 Q360,70 720,15 Q1080,-20 1440,40 L1440,70 Z" fill="var(--sand)"/></svg></div>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact" style="background:var(--sand);padding-top:3rem">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <span class="label">Nous contacter</span>
+          <h2 style="margin-bottom:.8rem">On se retrouve ?</h2>
+          <p>Réservation pour vos événements, questions sur nos horaires, ou simplement envie de dire bonjour — Alice est à votre écoute.</p>
+          <div class="contact-btns">
+            <a href="tel:0651781974" class="contact-btn">
+              <div class="contact-btn-icon blue">📞</div>
+              <div class="contact-btn-text"><strong>06 51 78 19 74</strong><span>Appel ou SMS</span></div>
+            </a>
+            <a href="https://m.me/61588989376956" target="_blank" class="contact-btn">
+              <div class="contact-btn-icon sun">💬</div>
+              <div class="contact-btn-text"><strong>Messenger</strong><span>Message direct</span></div>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61588989376956" target="_blank" class="contact-btn">
+              <div class="contact-btn-icon fb">📘</div>
+              <div class="contact-btn-text"><strong>Page Facebook</strong><span>Actualités &amp; infos</span></div>
+            </a>
+          </div>
+        </div>
+        <div class="event-box">
+          <h3>Vous organisez un événement ?</h3>
+          <p>Alice peut se déplacer à Lambesc et dans les villes alentour pour vos anniversaires, mariages, fêtes de quartier ou événements d'entreprise. Contactez-nous pour établir un devis sur mesure.</p>
+          <a href="tel:0651781974" class="btn btn-sun">📞 Nous appeler</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p><strong>La Glacita</strong> — Glacier ambulant artisanal — Lambesc (13410)</p>
+    <p><a href="tel:0651781974">06 51 78 19 74</a> · <a href="https://m.me/61588989376956" target="_blank">Messenger</a> · <a href="https://www.facebook.com/profile.php?id=61588989376956" target="_blank">Facebook</a></p>
+    <p style="margin-top:.3rem">Glaces artisanales <strong>ANTOLIN</strong> · Fait avec ❤️ à Lambesc</p>
+  </footer>
+
+  <!-- ── CONFIG + SCRIPTS ── -->
+  <script src="config.js"></script>
+  <script>
+    const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    function fmtDate(s){const[y,m,d]=s.split('-').map(Number);return`${d} ${MONTHS[m-1]} ${y}`;}
+    function fmtText(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');}
+    function truncate(t,n=220){return t.length>n?t.slice(0,n)+'…':t;}
+
+    const CC=['c0','c1','c2','c3'];
+    function renderSchedule(){
+      const active=CONFIG.schedule.filter(s=>s.active!==false);
+      document.getElementById('sched-grid').innerHTML=active.map((s,i)=>`
+        <div class="sched-card ${CC[i%4]}">
+          <div class="sched-emoji">${s.emoji}</div>
+          <div class="sched-day">${s.day}</div>
+          <div class="sched-loc">${s.location}</div>
+          <div class="sched-hrs">🕒 ${s.hours}</div>
+        </div>`).join('');
+    }
+
+    function renderPrices(){
+      document.getElementById('prix-list').innerHTML=CONFIG.prices.map(p=>`
+        <div class="prix-item ${p.highlight?'hl':''}">
+          <div><div class="prix-label">${p.label}</div>${p.note?`<div class="prix-note">${p.note}</div>`:''}</div>
+          <div class="prix-val">${p.price}</div>
+        </div>`).join('');
+      document.getElementById('pay-badges').innerHTML=CONFIG.payments.map(p=>`
+        <div class="pay-badge">${p.icon} ${p.label}</div>`).join('');
+    }
+
+    function newsCardFeatured(n){return`
+      <div class="news-featured">
+        ${n.image
+          ?`<img class="news-featured-img" src="${n.image}" alt="${n.title}" loading="lazy">`
+          :`<div class="news-featured-no-img"></div>`}
+        <div class="news-featured-overlay">
+          <div class="news-featured-date">📅 ${fmtDate(n.date)}</div>
+          <div class="news-featured-title">${n.title}</div>
+          <div class="news-featured-text">${fmtText(truncate(n.text,180))}</div>
+          ${n.link?`<a href="${n.link}" target="_blank" class="news-featured-link">${n.linkLabel||'En savoir plus'} →</a>`:''}
+        </div>
+      </div>`;}
+
+    function newsCardSmall(n){return`
+      <div class="news-small">
+        <div class="news-small-date">📅 ${fmtDate(n.date)}</div>
+        <div class="news-small-title">${n.title}</div>
+        <div class="news-small-text">${fmtText(truncate(n.text,150))}</div>
+        ${n.link?`<a href="${n.link}" target="_blank" class="news-small-link">${n.linkLabel||'En savoir plus'} →</a>`:''}
+      </div>`;}
+
+    function renderNews(){
+      const all=CONFIG.news, first=all[0], rest=all.slice(1,3), extra=all.slice(3);
+      let html='';
+      if(first) html+=newsCardFeatured(first);
+      if(rest.length) html+=`<div class="news-small-grid">${rest.map(newsCardSmall).join('')}</div>`;
+      document.getElementById('news-main').innerHTML=html;
+      const moreDiv=document.getElementById('news-more');
+      if(extra.length){
+        document.getElementById('news-rest').innerHTML=`<div class="news-small-grid">${extra.map(newsCardSmall).join('')}</div>`;
+        moreDiv.innerHTML=`<button class="btn btn-outline" onclick="document.getElementById('news-extra').classList.add('show');this.style.display='none'">Voir toutes les actualités (${all.length})</button>`;
+      } else {
+        moreDiv.innerHTML=`<a href="https://www.facebook.com/profile.php?id=61588989376956" target="_blank" class="btn btn-outline">📘 Plus d'actus sur Facebook</a>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      renderSchedule(); renderPrices(); renderNews();
+    });
+  </script>
+</body>
+</html>
